@@ -37,6 +37,9 @@ func NewImplVerveService(repository repository.VerveRepository, client restclien
 
 func (vs *implVerveService) SaveAndPost(ctx context.Context, verveRequest request.VerveRequest) error {
 	entity := entity.GetEntityFromRequest(verveRequest)
+	if len(entity.Id) > 100 {
+		return fmt.Errorf("entity id exceeds maximum length of 100 characters")
+	}
 	err := vs.verveRepo.Save(ctx, entity)
 	if err != nil {
 		return err
